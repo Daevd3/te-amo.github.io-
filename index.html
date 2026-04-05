@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Te Amo Nicole</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #c1bbbb;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: "Courier New", Courier, monospace;
+      }
+
+      #heart-container {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+      }
+
+      .love-text {
+        position: absolute;
+        color: #ff2a5f;
+        font-size: 15px;
+        font-weight: bold;
+        white-space: nowrap;
+        text-shadow:
+          0 0 5px #ff2a5f,
+          0 0 15px #ff2a5f;
+
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+        transition:
+          top 1.5s ease-out,
+          left 1.5s ease-out,
+          opacity 1s ease-out;
+      }
+
+      .love-text.active {
+        opacity: 1;
+        animation: latido 1.2s infinite ease-in-out;
+      }
+
+      @keyframes latido {
+        0%,
+        100% {
+          transform: translate(-50%, -50%) scale(1);
+        }
+        15% {
+          transform: translate(-50%, -50%) scale(1.2);
+          text-shadow:
+            0 0 10px #ff2a5f,
+            0 0 25px #ff2a5f;
+        }
+        30% {
+          transform: translate(-50%, -50%) scale(1);
+        }
+        45% {
+          transform: translate(-50%, -50%) scale(1.2);
+          text-shadow:
+            0 0 10px #ff2a5f,
+            0 0 25px #ff2a5f;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="heart-container"></div>
+
+    <script>
+      const container = document.getElementById("heart-container");
+      const totalTexts = 120;
+      function getHeartCoordinate(t) {
+        const x = 16 * Math.pow(Math.sin(t), 3);
+        const y = -(
+          13 * Math.cos(t) -
+          5 * Math.cos(2 * t) -
+          2 * Math.cos(3 * t) -
+          Math.cos(4 * t)
+        );
+        return { x, y };
+      }
+
+      const texts = [];
+      for (let i = 0; i < totalTexts; i++) {
+        let el = document.createElement("div");
+        el.className = "love-text";
+        el.innerText = "I love you";
+        container.appendChild(el);
+        texts.push(el);
+      }
+      setTimeout(() => {
+        texts.forEach((el, index) => {
+          let t = (index / totalTexts) * Math.PI * 2;
+          let coords = getHeartCoordinate(t);
+
+          let scale = 14;
+
+          let targetX = coords.x * scale;
+          let targetY = coords.y * scale;
+
+          setTimeout(() => {
+            el.style.left = `calc(50% + ${targetX}px)`;
+            el.style.top = `calc(50% + ${targetY}px)`;
+
+            el.classList.add("active");
+          }, index * 30);
+        });
+      }, 500);
+    </script>
+  </body>
+</html>
